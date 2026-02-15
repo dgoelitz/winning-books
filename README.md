@@ -25,8 +25,8 @@ View, sort, and mark books as read directly in your browser. This project showca
 ### Install
 
 ```bash
-git clone <url>
-cd <repo>
+git clone git@github.com:dgoelitz/winning-books.git
+cd winning-books
 npm install
 npm run dev -- --open
 ```
