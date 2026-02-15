@@ -18,7 +18,7 @@
             .filter(b => b.read)
             .map(b => b.id);
 
-        document.cookie = `readBooks=${JSON.stringify(readIds)}; path=/`;
+        document.cookie = `readBooks=${JSON.stringify(readIds)}; path=/; max-age=31536000`;
     });
 </script>
 
