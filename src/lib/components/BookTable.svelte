@@ -7,6 +7,10 @@
     let sortKey = $state<keyof Book>('id');
     let sortDirection = $state<'asc' | 'desc'>('asc');
 
+    const readBooks = $derived(
+        [...(books ?? [])].reduce((count, book) => count + (book.read ? 1 : 0), 0)
+    );
+
     const sortedBooks = $derived(
         [...(books ?? [])].sort((a, b) => {
             const A = a[sortKey];
@@ -28,7 +32,7 @@
             sortDirection = sortDirection === 'asc' ? 'desc' : 'asc';
         } else {
             sortKey = key;
-            sortDirection = 'asc';
+            sortDirection = key === 'read' ? 'desc' : 'asc';
         }
     }
 
@@ -38,6 +42,11 @@
         );
     }
 </script>
+
+
+<button class="read-header" onclick={() => sortBy('read')}>
+    Books read: <span class="red-text">{readBooks}</span> / {books.length}
+</button>
 
 <table>
     <thead>
@@ -71,5 +80,24 @@
 
     th:hover {
         cursor: pointer;
+    }
+
+    .read-header
+    {
+        background: none;
+        border: none;
+        padding: 0;
+        font: inherit;
+        color: inherit;
+
+        display: block;
+        font-size: 1.17em;
+        margin-block-start: 1em;
+        margin-block-end: 1em;
+        font-weight: bold;
+    }
+
+    .red-text {
+        color: #991b1b;
     }
 </style>
